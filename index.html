@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Restaurant Order Card</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gradient-to-br from-slate-100 via-slate-50 to-sky-100 min-h-screen flex items-center justify-center p-6">
+    <div class="w-full max-w-2xl rounded-[2rem] border border-slate-200/80 bg-white/95 shadow-[0_25px_80px_rgba(15,23,42,0.12)] backdrop-blur-xl">
+      <div class="px-8 py-8 sm:px-10 sm:py-10">
+        <div class="text-center mb-8">
+          <p class="inline-flex items-center gap-2 rounded-full bg-slate-100 px-4 py-2 text-sm font-medium text-slate-700 shadow-sm">
+            <span class="h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
+            Your restaurant order card
+          </p>
+          <h1 class="mt-5 text-4xl font-semibold tracking-tight text-slate-900">Restaurant Order Card</h1>
+          <p class="mt-3 text-slate-500">Choose an item and add it to your order list.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 mb-8 sm:grid-cols-4">
+          <button onclick="orderFood('Burger')" class="rounded-3xl bg-amber-500 px-5 py-4 text-sm font-semibold text-white shadow-sm transition hover:bg-amber-600 focus:outline-none focus:ring-4 focus:ring-amber-300">
+            Burger
+          </button>
+          <button onclick="orderFood('Pizza')" class="rounded-3xl bg-rose-500 px-5 py-4 text-sm font-semibold text-white shadow-sm transition hover:bg-rose-600 focus:outline-none focus:ring-4 focus:ring-rose-300">
+            Pizza
+          </button>
+          <button onclick="orderFood('Juice')" class="rounded-3xl bg-cyan-500 px-5 py-4 text-sm font-semibold text-white shadow-sm transition hover:bg-cyan-600 focus:outline-none focus:ring-4 focus:ring-cyan-300">
+            Juice
+          </button>
+          <button onclick="resetOrder()" class="rounded-3xl bg-slate-900 px-5 py-4 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-950 focus:outline-none focus:ring-4 focus:ring-slate-400">
+            Reset Order
+          </button>
+        </div>
+
+        <div class="rounded-[2rem] border border-slate-200 bg-slate-50 p-6 shadow-sm">
+          <div class="mb-5 flex items-center justify-between gap-4">
+            <div>
+              <h2 class="text-2xl font-semibold text-slate-900">Current Order</h2>
+              <p class="mt-1 text-sm text-slate-500">Your selected items will appear below.</p>
+            </div>
+            <span id="orderTotal" class="rounded-full bg-slate-900 px-4 py-2 text-sm font-semibold text-white">Total: $0.00</span>
+          </div>
+
+          <ul id="orderList" class="space-y-3 text-slate-700"></ul>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const orders = [];
+      let totalPrice = 0;
+
+      function orderFood(item) {
+        let price = 0;
+
+        switch (item) {
+          case 'Burger':
+            price = 8.99;
+            break;
+          case 'Pizza':
+            price = 12.49;
+            break;
+          case 'Juice':
+            price = 4.5;
+            break;
+          default:
+            console.warn('Unknown item:', item);
+            return;
+        }
+
+        orders.push(item);
+        totalPrice += price;
+
+        console.log('Order added:', item);
+        printOrders();
+      }
+
+      function printOrders() {
+        const orderList = document.getElementById('orderList');
+        const orderTotal = document.getElementById('orderTotal');
+
+        orderList.innerHTML = '';
+
+        for (let i = 0; i < orders.length; i++) {
+          const listItem = document.createElement('li');
+          listItem.className = 'flex items-center justify-between rounded-3xl bg-white border border-slate-200 px-4 py-3 shadow-sm';
+          listItem.innerHTML = `
+            <span>${i + 1}. ${orders[i]}</span>
+            <span class="text-slate-500">${formatPrice(getPrice(orders[i]))}</span>
+          `;
+          orderList.appendChild(listItem);
+        }
+
+        orderTotal.textContent = `Total: ${formatPrice(totalPrice)}`;
+
+        console.log('Current orders:', orders);
+        console.log('Total price:', totalPrice.toFixed(2));
+      }
+
+      function resetOrder() {
+        orders.length = 0;
+        totalPrice = 0;
+        printOrders();
+        console.log('Order reset');
+      }
+
+      function getPrice(item) {
+        switch (item) {
+          case 'Burger':
+            return 8.99;
+          case 'Pizza':
+            return 12.49;
+          case 'Juice':
+            return 4.5;
+          default:
+            return 0;
+        }
+      }
+
+      function formatPrice(price) {
+        return `$${price.toFixed(2)}`;
+      }
+
+      printOrders();
+    </script>
+  </body>
+</html>
